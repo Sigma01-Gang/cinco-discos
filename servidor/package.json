@@ -1,0 +1,17 @@
+{
+ "name": "servidor-cinco-discos",
+ "version": "1.0.0",
+ "private": true,
+ "type": "module",
+ "description": "Servidor propio y opcional para la parte de Gente de Cinco Discos",
+ "scripts": {
+  "start": "node servidor.mjs"
+ },
+ "engines": {
+  "node": ">=20"
+ },
+ "dependencies": {
+  "@noble/curves": "^2.5.0",
+  "ws": "^8.18.0"
+ }
+}

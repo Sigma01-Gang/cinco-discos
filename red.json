@@ -1,0 +1,14 @@
+{
+ "servidores": [
+  "wss://relay.primal.net",
+  "wss://offchain.pub",
+  "wss://nos.lol",
+  "wss://relay.damus.io",
+  "wss://nostr.mom",
+  "wss://nostr.bitcoiner.social",
+  "wss://relay.nostr.net",
+  "wss://nostr.data.haus"
+ ],
+ "bloqueados": [],
+ "moderador": ""
+}
