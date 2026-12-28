@@ -41,7 +41,7 @@ Lo que no hace: avisar con la app cerrada, comprobar quién es cada persona ni s
 
 ## Llevar la app
 
-`red.json` manda en la parte de Gente sin tocar el código. Los cambios llegan a todos la próxima vez que abran la app:
+`red.json` manda en la parte de Gente sin tocar el código. Los cambios llegan a cada persona la próxima vez que abra la app:
 
 - `servidores`: por dónde pasan los mensajes. Deja al menos tres.
 - `moderador`: la clave pública de quien recibe las denuncias. La copias en Gente > Mi cuenta > Servidores > Copiar mi clave pública. Las denuncias llegan cifradas a Gente > Mi cuenta > Denuncias.
@@ -63,7 +63,7 @@ Escucha en el puerto 7447 (`PORT=8080 npm start` para otro) y guarda los sobres 
 
 ## Cambiar algo
 
-No hay que compilar nada: lo que ves en el repositorio es lo que se ejecuta.
+No hay que compilar nada: lo que ves en la rama `main` es lo que se ejecuta. Edita un archivo, también desde la web de GitHub, y guarda el cambio en `main`. En uno o dos minutos se comprueba, se le pone versión y se publica solo; quien tenga la app verá «Hay una versión nueva». Si algo está mal escrito no se publica, y sigue en marcha la versión anterior: lo verás en la pestaña **Actions**.
 
 | Carpeta | Qué hay |
 | --- | --- |
@@ -76,16 +76,13 @@ No hay que compilar nada: lo que ves en el repositorio es lo que se ejecuta.
 | `red.json` | Servidores, moderación y bloqueos de Gente |
 | `servidor/` | El servidor propio, por si lo quieres |
 | `sw.js` | Lo que hace que se abra sin conexión |
+| `.github/workflows/publicar.yml` | Lo que publica cada cambio. La rama `gh-pages` la escribe él: no la toques |
 
-Después de cambiar un archivo (menos `red.json`), ejecuta esto en la carpeta y sube el resultado. Sin este paso, quien ya la tenga instalada seguirá viendo la versión anterior:
+Para probarla antes en tu ordenador:
 
 ```
+node herramientas/comprueba.mjs
 python3 herramientas/version.py
-```
-
-Para probarla en tu ordenador:
-
-```
 python3 -m http.server 8000
 ```
 
