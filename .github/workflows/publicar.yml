@@ -1,0 +1,27 @@
+# Al cambiar algo en la rama main, pone la versión nueva y la publica en la rama gh-pages, que es la que se ve en la web
+name: Publicar la app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar que no hay errores de escritura
+        run: for f in js/*.js sw.js; do node --check "$f"; done && python3 -c "import json;json.load(open('red.json'));json.load(open('manifest.webmanifest'))"
+      - name: Poner la versión
+        run: python3 herramientas/version.py
+      - name: Publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan sitio
+          git add -A
+          git commit -qm "Sitio desde ${GITHUB_SHA::7}"
+          git push -f origin HEAD:gh-pages
