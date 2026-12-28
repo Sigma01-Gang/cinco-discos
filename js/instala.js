@@ -31,7 +31,7 @@ setTimeout(async function f(){if(!vivoApp||!D.perfil)return setTimeout(f,8e3);if
 let quiereV=false;const nuevaV=w=>{const f=()=>{if(D.activo||capas.length||tk)return setTimeout(f,15e3);aviso('Hay una versión nueva','Actualizar',()=>{quiereV=true;w.postMessage('ya')})};setTimeout(f,2500)};
 if('serviceWorker'in navigator&&isSecureContext&&location.protocol!=='file:'){let u=Date.now();
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(quiereV)location.reload()});
- const reg=()=>navigator.serviceWorker.register('sw.js').then(r=>{if(r.waiting&&navigator.serviceWorker.controller)nuevaV(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)nuevaV(w)})});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-u>36e5){u=Date.now();r.update().catch(()=>{})}})}).catch(()=>{});
+ const reg=()=>navigator.serviceWorker.register('sw.js').then(r=>{if(r.waiting&&navigator.serviceWorker.controller){if(performance.now()<7e3&&!D.activo&&!capas.length){quiereV=true;r.waiting.postMessage('ya')}else nuevaV(r.waiting)}r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)nuevaV(w)})});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-u>36e5){u=Date.now();r.update().catch(()=>{})}})}).catch(()=>{});
  if(document.readyState==='complete')reg();else addEventListener('load',reg)}
 
 // ---------- la barra del sistema, del color de lo que hay arriba ----------
