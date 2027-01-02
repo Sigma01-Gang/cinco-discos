@@ -1,4 +1,4 @@
-# Cinco Discos
+# Disco Rojo
 
 App de gimnasio en español. Desarrollada por **J.J**.
 

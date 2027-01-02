@@ -1,4 +1,4 @@
-Tipos de letra incluidos en Cinco Discos
+Tipos de letra incluidos en Disco Rojo
 
 Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
