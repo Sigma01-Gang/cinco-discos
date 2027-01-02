@@ -7,7 +7,8 @@ idx=R/'index.html'; h=idx.read_text(encoding='utf-8')
 # solo se ejecutan los scripts de la app y los que van escritos en la página, por su huella
 ins=[m for m in re.findall(r'<script>(.*?)</script>',h,re.S)]
 hs=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in ins)
-csp=f"default-src 'self'; script-src 'self' {hs}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' wss:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+NU=next(m[0] for p in sorted((R/'js').glob('*.js')) for m in[re.search(r'https://[a-z]{20}\.supabase\.co|http://localhost:54321',p.read_text(encoding='utf-8'))] if m)
+csp=f"default-src 'self'; script-src 'self' {hs}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' {NU} {NU.replace('http','ws',1)} https://api.pwnedpasswords.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
 h=re.sub(r'(<meta http-equiv="Content-Security-Policy" content=")[^"]*(")',lambda m:m[1]+csp+m[2],h)
 hu=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()[:16]
 # la huella en la dirección evita que un navegador mezcle archivos viejos y nuevos
